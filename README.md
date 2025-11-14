@@ -1,136 +1,120 @@
-# Enhanced RAG System with Sentence Transformers
+# 🇻🇳 Enhanced RAG System - Vietnamese Optimized
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)](https://streamlit.io)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.29+-red.svg)](https://streamlit.io)
 [![LangChain](https://img.shields.io/badge/LangChain-0.1+-green.svg)](https://langchain.com)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![ChromaDB](https://img.shields.io/badge/ChromaDB-1.0.0-orange.svg)](https://www.trychroma.com)
+[![GPU](https://img.shields.io/badge/GPU-Supported-brightgreen.svg)](https://pytorch.org/)
 
-Một hệ thống RAG (Retrieval-Augmented Generation) tiên tiến sử dụng Sentence Transformers cho embedding và API LLM cho việc sinh text. Hỗ trợ đa dạng loại file và cung cấp giao diện web trực quan.
+Hệ thống RAG (Retrieval-Augmented Generation) chuyên nghiệp được tối ưu hóa cho tiếng Việt với hỗ trợ GPU acceleration và cấu trúc module hiện đại.
 
-## 🚀 Tính năng chính
+## ✨ Tính năng nổi bật
 
-- **Đa dạng loại file**: PDF, DOCX, TXT, MD, PY, HTML, CSS, JS
-- **Embedding tiên tiến**: Sử dụng Sentence Transformers cho vector embeddings chất lượng cao
-- **API LLM linh hoạt**: Hỗ trợ Groq, Google Gemini, OpenRouter
-- **Giao diện thân thiện**: Web UI với Streamlit
-- **Quản lý lịch sử**: Lưu và khôi phục các phiên chat
-- **Tìm kiếm thông minh**: Vector search với điều chỉnh threshold
-- **Theo dõi nguồn**: Hiển thị nguồn thông tin cho mỗi câu trả lời
+### 🚀 V2.0 - Professional Refactoring
+- **Cấu trúc module chuyên nghiệp**: Tổ chức code theo best practices
+- **Tối ưu cho tiếng Việt**: Vietnamese text preprocessing và optimized embeddings
+- **GPU Acceleration**: Tự động phát hiện và sử dụng GPU nếu có
+- **ChromaDB 1.0.0**: Vector database ổn định và hiệu suất cao
+- **Type hints & Documentation**: Code rõ ràng, dễ maintain
+
+### 📚 Document Processing
+- **Đa dạng định dạng**: PDF, DOCX, TXT, MD, PY, HTML, CSS, JS, JSON
+- **Encoding tự động**: Phát hiện và xử lý encoding cho tiếng Việt
+- **Chunking thông minh**: Vietnamese-optimized text splitting
+- **Error handling**: Robust document loading với fallback mechanisms
+
+### 🤖 AI & Embeddings
+- **Vietnamese-first models**: Ưu tiên models tối ưu cho tiếng Việt
+- **GPU support**: Tự động sử dụng CUDA nếu có
+- **Multi-provider LLM**: Groq, Google Gemini, OpenRouter
+- **Conversation memory**: Lưu trữ ngữ cảnh hội thoại
+
+### 🎨 User Interface
+- **Streamlit modern**: Giao diện thân thiện, responsive
+- **Session management**: Lưu/khôi phục chat sessions
+- **Real-time stats**: Hiển thị thông tin hệ thống và GPU
+- **Source attribution**: Truy vết nguồn thông tin
 
 ## 🏗️ Kiến trúc hệ thống
 
-### Tổng quan kiến trúc
+### Cấu trúc thư mục mới (V2.0)
+
+```
+enhanced-rag-system/
+├── src/                                # Source code chính
+│   ├── core/                          # Core RAG functionality
+│   │   ├── embeddings.py              # GPU-accelerated embeddings
+│   │   └── rag_engine.py              # Enhanced RAG engine
+│   ├── preprocessing/                 # Text preprocessing
+│   │   └── vietnamese.py              # Vietnamese text processing
+│   ├── loaders/                       # Document loading
+│   │   └── document_loader.py         # Multi-format loaders
+│   ├── memory/                        # Memory & sessions
+│   │   ├── chat_memory.py             # Conversation memory
+│   │   └── session_manager.py         # Session persistence
+│   ├── llm/                           # LLM integrations
+│   │   └── providers.py               # Multi-provider support
+│   ├── ui/                            # User interface
+│   │   └── streamlit_app.py           # Streamlit application
+│   └── utils/                         # Utilities
+│       ├── config.py                  # Configuration management
+│       └── encoding.py                # Encoding detection
+├── config/                            # Configuration files
+│   ├── config.json                    # System config
+│   └── prompt.json                    # Prompt templates
+├── tests/                             # Test files (future)
+├── run.py                             # Entry point
+├── setup.py                           # Package setup
+├── requirements.txt                   # Dependencies
+├── .env.example                       # Environment template
+├── .gitignore                         # Git ignore rules
+└── README.md                          # This file
+```
+
+### Luồng xử lý
 
 ```mermaid
 graph TB
-    A[User Interface - Streamlit] --> B[Document Loader]
-    A --> C[RAG Engine]
-    B --> D[Multiple File Types]
-    B --> E[Text Splitter]
-    E --> F[Sentence Transformers]
-    F --> G[Vector Store - ChromaDB]
-    C --> G
-    C --> H[LLM API Provider]
-    C --> I[Chat Memory Manager]
-    C --> J[Response Generator]
-    
-    subgraph "File Types"
-        D1[PDF] --> D
-        D2[DOCX] --> D
-        D3[TXT/MD] --> D
-        D4[Code Files] --> D
-        D5[HTML] --> D
-    end
-    
-    subgraph "LLM Providers"
-        H1[Groq] --> H
-        H2[Google Gemini] --> H
-        H3[OpenRouter] --> H
-    end
+    A[User] --> B[Streamlit UI]
+    B --> C[RAG Engine]
+    C --> D[Vietnamese Text Processor]
+    C --> E[Enhanced Embeddings GPU]
+    C --> F[Document Loader]
+    E --> G[ChromaDB 1.0.0]
+    C --> H[LLM Provider]
+    C --> I[Memory Manager]
+
+    D --> |Preprocessing| E
+    F --> |Load & Split| D
+    G --> |Vector Search| C
+    H --> |Generate| C
+    I --> |Context| C
 ```
 
-### Luồng xử lý dữ liệu
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant UI as Streamlit UI
-    participant DL as Document Loader
-    participant TS as Text Splitter
-    participant ST as Sentence Transformers
-    participant VS as Vector Store
-    participant RAG as RAG Engine
-    participant LLM as LLM API
-    
-    U->>UI: Upload Documents
-    UI->>DL: Process Files
-    DL->>TS: Split into Chunks
-    TS->>ST: Generate Embeddings
-    ST->>VS: Store Vectors
-    
-    U->>UI: Ask Question
-    UI->>RAG: Process Query
-    RAG->>VS: Similarity Search
-    VS->>RAG: Return Relevant Chunks
-    RAG->>LLM: Generate Response
-    LLM->>RAG: Return Answer
-    RAG->>UI: Display Response
-    UI->>U: Show Answer + Sources
-```
-
-## 🔧 Công nghệ sử dụng
-
-### Core Technologies
-
-| Công nghệ | Phiên bản | Mục đích |
-|-----------|-----------|----------|
-| **Python** | 3.8+ | Ngôn ngữ lập trình chính |
-| **Streamlit** | 1.28+ | Giao diện web và UI components |
-| **LangChain** | 0.1+ | Framework cho LLM applications |
-| **Sentence Transformers** | Latest | Tạo embeddings chất lượng cao |
-| **ChromaDB** | Latest | Vector database cho similarity search |
-
-### Document Processing
-
-| Library | Mục đích |
-|---------|----------|
-| **PyPDF** | Xử lý file PDF |
-| **python-docx** | Đọc file Word documents |
-| **Unstructured** | Xử lý HTML, Markdown |
-| **TextLoader** | Xử lý code files và plain text |
-
-### LLM API Providers
-
-| Provider | Models | API Key Required |
-|----------|--------|------------------|
-| **Groq** | Llama, Mixtral, Gemma | `GROQ_API_KEY` |
-| **Google** | Gemini Pro, Gemini Flash | `GOOGLE_API_KEY` |
-| **OpenRouter** | Multiple models | `OPENROUTER_API_KEY` |
-
-## 📦 Cài đặt
+## 🔧 Cài đặt
 
 ### Prerequisites
 
-- Python 3.8 hoặc cao hơn
-- Git
-- API key từ một trong các providers (Groq, Google, OpenRouter)
+- Python 3.8+
+- (Optional) NVIDIA GPU với CUDA cho GPU acceleration
+- API key từ một trong các LLM providers
 
 ### Bước 1: Clone repository
 
 ```bash
-git clone https://github.com/your-username/enhanced-rag-system.git
+git clone https://github.com/ngoquytuan/enhanced-rag-system.git
 cd enhanced-rag-system
 ```
 
 ### Bước 2: Tạo virtual environment
 
 ```bash
-# Windows
 python -m venv venv
+
+# Windows
 venv\Scripts\activate
 
 # Linux/Mac
-python3 -m venv venv
 source venv/bin/activate
 ```
 
@@ -140,230 +124,223 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Bước 4: Cấu hình environment variables
+**Lưu ý GPU**: Nếu bạn có GPU, PyTorch sẽ tự động phát hiện CUDA. Để cài đặt PyTorch với CUDA cụ thể:
 
-Tạo file `.env` trong thư mục gốc:
+```bash
+# For CUDA 11.8
+pip install torch --index-url https://download.pytorch.org/whl/cu118
+
+# For CUDA 12.1
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+```
+
+### Bước 4: Cấu hình environment
+
+Copy `.env.example` thành `.env` và điền API keys:
+
+```bash
+cp .env.example .env
+```
+
+Chỉnh sửa `.env`:
 
 ```env
-# Chọn một LLM provider
+# Chọn LLM provider
 LLM_PROVIDER=groq
-MODEL_NAME=llama3-70b-8192
+MODEL_NAME=llama-3.1-70b-versatile
 
-# API Keys (chọn provider tương ứng)
+# API Keys
 GROQ_API_KEY=your_groq_api_key_here
-GOOGLE_API_KEY=your_google_api_key_here
-OPENROUTER_API_KEY=your_openrouter_api_key_here
+# GOOGLE_API_KEY=your_google_api_key_here
+# OPENROUTER_API_KEY=your_openrouter_api_key_here
 ```
 
-### Bước 5: Tạo file cấu hình
+### Bước 5: Kiểm tra config
 
-**config.json:**
-```json
-{
-  "embedding_model": "all-MiniLM-L6-v2",
-  "chunk_size": 1024,
-  "chunk_overlap": 100,
-  "pipeline": "sentence_transformer_api"
-}
-```
-
-**prompt.json:**
-```json
-{
-  "prompt_template": "You are a helpful AI assistant with expertise in analyzing documents. Use the following context to answer the user's question accurately and comprehensively.\n\nContext from documents:\n{context}\n\nPrevious conversation:\n{chat_history}\n\nUser Question: {question}\n\nPlease provide a detailed and accurate answer based on the context provided. If the context doesn't contain enough information to answer the question completely, please state that clearly and suggest what additional information might be needed."
-}
-```
+Các file config đã sẵn trong `config/`:
+- `config.json`: Cấu hình hệ thống
+- `prompt.json`: Template prompts
 
 ## 🚀 Sử dụng
 
 ### Khởi chạy ứng dụng
 
 ```bash
-streamlit run app_main.py
+python run.py
 ```
 
-Truy cập `http://localhost:8501` để sử dụng ứng dụng.
+Hoặc trực tiếp với streamlit:
 
-### Hướng dẫn sử dụng
-
-#### 1. Upload Documents
-- Sử dụng sidebar để upload các file
-- Hỗ trợ: PDF, DOCX, TXT, MD, PY, HTML, CSS, JS
-- Có thể upload nhiều file cùng lúc
-- Hệ thống sẽ tự động phân tích và tạo embeddings
-
-#### 2. Cấu hình Parameters
-- **Number of Retrieved Results (k)**: Số lượng đoạn text liên quan được truy xuất (1-15)
-- **Similarity Score Threshold**: Ngưỡng độ tương đồng (0.0-1.0)
-  - Cao hơn = kết quả chính xác hơn nhưng ít hơn
-  - Thấp hơn = nhiều kết quả hơn nhưng có thể kém liên quan
-
-#### 3. Chat Interface
-- Nhập câu hỏi trong ô text input
-- Hệ thống sẽ:
-  - Tìm kiếm thông tin liên quan trong documents
-  - Sinh câu trả lời sử dụng LLM API
-  - Hiển thị nguồn thông tin
-  - Lưu lịch sử conversation
-
-#### 4. Quản lý Session
-- **Save Session**: Lưu cuộc trò chuyện hiện tại
-- **Load Session**: Khôi phục cuộc trò chuyện đã lưu
-- **Clear Chat**: Xóa lịch sử chat hiện tại
-
-## 🔍 Chi tiết kỹ thuật
-
-### Xử lý Documents
-
-```python
-# Document loading pipeline
-Document Upload → File Type Detection → Appropriate Loader Selection → 
-Text Extraction → Chunking → Embedding Generation → Vector Storage
+```bash
+streamlit run src/ui/streamlit_app.py
 ```
 
-### RAG Pipeline
+Truy cập: `http://localhost:8501`
 
-```python
-# Query processing pipeline
-User Query → Similarity Search → Context Retrieval → 
-Prompt Construction → LLM API Call → Response Generation → 
-Source Attribution → Memory Update
-```
+### Hướng dẫn sử dụng nhanh
 
-### Vector Search
+1. **Upload tài liệu**: Click "Chọn tài liệu" trong sidebar
+2. **Đợi xử lý**: Hệ thống sẽ tự động:
+   - Phát hiện encoding
+   - Preprocess text (nếu là tiếng Việt)
+   - Tạo embeddings (sử dụng GPU nếu có)
+   - Lưu vào ChromaDB
+3. **Đặt câu hỏi**: Nhập câu hỏi và nhấn Enter
+4. **Xem kết quả**: Câu trả lời kèm nguồn tham khảo
 
-- **Embedding Model**: Sentence Transformers (configurable)
-- **Vector Store**: ChromaDB với persistent storage
-- **Search Type**: Cosine similarity
-- **Filtering**: Score threshold và top-k results
+## 🎯 Tối ưu hóa cho tiếng Việt
 
-### Memory Management
+### Vietnamese Text Processing
 
-- **Conversation Buffer**: Lưu trữ lịch sử chat gần đây
-- **Session Persistence**: JSON-based storage
-- **Context Window**: Configurable window size cho conversation context
+Hệ thống tự động áp dụng các xử lý đặc biệt cho văn bản tiếng Việt:
 
-## 📁 Cấu trúc project
+- **Unicode normalization**: NFC normalization cho ký tự Việt
+- **Smart text splitting**: Tách văn bản theo cấu trúc tiếng Việt
+- **Diacritic handling**: Xử lý đúng dấu tiếng Việt
+- **Auto-detection**: Tự động nhận biết văn bản tiếng Việt
 
-```
-enhanced-rag-system/
-├── app_main.py                          # Main Streamlit application
-├── rag_sentence_transformer_api.py     # Enhanced RAG engine
-├── document_loader.py                  # Multi-format document processing
-├── chat_memory.py                      # Conversation memory management
-├── chat_history.py                     # Session persistence
-├── document_summarizer.py              # Document summarization
-├── llm_providers.py                    # LLM API integrations
-├── requirements.txt                    # Python dependencies
-├── config.json                         # System configuration
-├── prompt.json                         # Prompt templates
-├── .env                               # Environment variables
-├── README.md                          # This file
-└── chat_history/                      # Stored chat sessions
-    ├── session_20241201_143022.json
-    └── ...
-```
+### Embedding Models
 
-## ⚙️ Cấu hình nâng cao
+Models được ưu tiên cho tiếng Việt (theo thứ tự):
 
-### Custom Embedding Models
+1. `keepitreal/vietnamese-sbert` - Chuyên biệt cho tiếng Việt
+2. `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` - Multilingual tốt
+3. `intfloat/multilingual-e5-base` - Hiệu suất cao
 
-Sửa `config.json` để sử dụng embedding model khác:
+Hệ thống tự động fallback nếu model không khả dụng.
 
-```json
-{
-  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-  "chunk_size": 1024,
-  "chunk_overlap": 100
-}
-```
+## ⚡ GPU Acceleration
 
-### Tùy chỉnh Prompts
+### Tự động phát hiện GPU
 
-Chỉnh sửa `prompt.json` để tùy chỉnh cách LLM phản hồi:
+Hệ thống tự động:
+- Phát hiện CUDA availability
+- Kiểm tra GPU usability
+- Fallback về CPU nếu cần
+- Hiển thị thông tin GPU trong UI
 
-```json
-{
-  "prompt_template": "Your custom prompt template here with {context}, {chat_history}, and {question} placeholders"
-}
-```
+### Thông tin GPU
 
-### LLM Provider Configuration
+Trong UI, xem:
+- Device đang sử dụng (CUDA/CPU)
+- Tên GPU
+- Memory available
 
-Cấu hình chi tiết trong `.env`:
+### Force CPU (nếu cần)
 
+Trong `.env`:
 ```env
-# Groq Configuration
-LLM_PROVIDER=groq
-MODEL_NAME=mixtral-8x7b-32768
-GROQ_API_KEY=your_key
+DEVICE=cpu
+```
 
-# Google Configuration  
-LLM_PROVIDER=google
-MODEL_NAME=gemini-pro
-GOOGLE_API_KEY=your_key
+## 📊 Configuration
 
-# OpenRouter Configuration
-LLM_PROVIDER=openrouter
-MODEL_NAME=openai/gpt-4-turbo
-OPENROUTER_API_KEY=your_key
+### config/config.json
+
+```json
+{
+  "embedding_model": "keepitreal/vietnamese-sbert",
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "chroma_persist_directory": "chroma_db",
+  "pipeline": "enhanced_rag"
+}
+```
+
+### config/prompt.json
+
+```json
+{
+  "prompt_template": "Bạn là trợ lý AI thông minh...\n\nNgữ cảnh:\n{context}\n\nLịch sử:\n{chat_history}\n\nCâu hỏi: {question}"
+}
+```
+
+## 🧪 Testing
+
+```bash
+# Run tests (khi có)
+pytest tests/
+
+# Check code style
+black src/
+flake8 src/
 ```
 
 ## 🐛 Troubleshooting
 
-### Lỗi thường gặp
+### GPU không được nhận
 
-1. **ModuleNotFoundError**: 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+# Kiểm tra CUDA
+python -c "import torch; print(torch.cuda.is_available())"
 
-2. **API Key errors**:
-   - Kiểm tra file `.env` và API keys
-   - Đảm bảo provider được cấu hình đúng
+# Cài đặt lại PyTorch với CUDA
+pip install torch --force-reinstall --index-url https://download.pytorch.org/whl/cu118
+```
 
-3. **Memory issues với large documents**:
-   - Giảm `chunk_size` trong config.json
-   - Tăng `score_threshold` để filter kết quả
+### ChromaDB errors
 
-4. **ChromaDB persistence errors**:
-   ```bash
-   # Xóa database cũ
-   rm -rf chroma_db_sentence_transformer_api
-   ```
+```bash
+# Xóa database cũ
+rm -rf chroma_db
+```
 
-### Performance Optimization
+### Import errors
 
-- **Tăng chunk_size**: Xử lý nhanh hơn nhưng ít precise
-- **Giảm retrieval_k**: Ít context nhưng response nhanh hơn
-- **Sử dụng embedding model nhỏ hơn**: Trade-off giữa quality và speed
+```bash
+# Reinstall dependencies
+pip install -r requirements.txt --force-reinstall
+```
+
+## 📈 Performance Tips
+
+1. **GPU**: Sử dụng GPU giảm thời gian embedding 5-10x
+2. **Chunk size**:
+   - Nhỏ hơn (500-800) = chính xác hơn
+   - Lớn hơn (1000-1500) = nhanh hơn
+3. **Retrieval k**: 3-5 là optimal cho hầu hết cases
+4. **Model size**: Trade-off giữa quality và speed
 
 ## 🤝 Contributing
 
 1. Fork repository
-2. Tạo feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
+2. Tạo feature branch: `git checkout -b feature/AmazingFeature`
+3. Commit changes: `git commit -m 'Add AmazingFeature'`
+4. Push: `git push origin feature/AmazingFeature`
 5. Mở Pull Request
+
+## 📝 Changelog
+
+### V2.0.0 (2024)
+- ✨ Complete refactoring với module structure chuyên nghiệp
+- 🇻🇳 Vietnamese text processing và optimization
+- ⚡ GPU acceleration support
+- 📦 ChromaDB 1.0.0 integration
+- 🎨 Improved UI với Vietnamese language
+- 📚 Enhanced documentation
+
+### V1.0.0
+- Initial release với basic RAG functionality
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
-
-## 📞 Support
-
-- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/ngoquytuan/enhanced-rag-system/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/ngoquytuan/enhanced-rag-system/discussions)
-- 📧 **Email**: ngoquytuan@gmail.com
+Distributed under the MIT License.
 
 ## 🙏 Acknowledgments
 
-- [LangChain](https://langchain.com) - Framework for LLM applications
-- [Streamlit](https://streamlit.io) - Web application framework
+- [LangChain](https://langchain.com) - LLM application framework
 - [Sentence Transformers](https://www.sbert.net) - Embedding models
 - [ChromaDB](https://www.trychroma.com) - Vector database
-- [Hugging Face](https://huggingface.co) - ML model hub
+- [Streamlit](https://streamlit.io) - Web UI framework
+- [PyTorch](https://pytorch.org) - Deep learning framework
+
+## 📞 Support
+
+- 🐛 Issues: [GitHub Issues](https://github.com/ngoquytuan/enhanced-rag-system/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/ngoquytuan/enhanced-rag-system/discussions)
 
 ---
 
-⭐ **Star repository nếu project hữu ích cho bạn!**
+⭐ **Star this repo if you find it useful!**
+
+Made with ❤️ for the Vietnamese AI community

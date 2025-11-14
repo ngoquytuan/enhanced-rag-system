@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# ChromaDB
+chroma_db/
+chroma_db_*/
+*.db
+
+# Chat history
+chat_history/
+*.session
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.log
+
+# Model cache
+.cache/
+models/
+*.model
+*.bin
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data files (exclude from git)
+data/
+*.pdf
+*.docx
+*.doc
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Backup files
+*.bak
+sourceCode.md
